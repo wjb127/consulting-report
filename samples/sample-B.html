@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>견적서 — 테마 B (Slate/Teal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F7;--surface:#FFFFFF;--surface-tint:#EAEEF0;--ink:#1E2A32;--ink-soft:#3A4A54;--ink-line:#D8DEE2;--accent:#0E8C7F;--accent-soft:#5FD0C4;--accent-tint:rgba(14,140,127,0.08);--safe:#0E8C7F;--safe-bg:rgba(14,140,127,0.08);--standard:#C08A2A;--standard-bg:rgba(192,138,42,0.08);--complex:#B4533F;--complex-bg:rgba(180,83,63,0.10);--text:#1E2A32;--text-muted:#697882;--font-sans:'IBM Plex Sans KR',sans-serif;--font-num:'IBM Plex Mono',monospace;--radius:8px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.7;padding:60px 24px}
+.wrap{max-width:920px;margin:0 auto}
+section{margin-bottom:56px}
+.doc-header{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink-line);padding:28px 0 24px;margin-bottom:48px}
+.doc-tag{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.doc-title{font-size:36px;font-weight:800;letter-spacing:-1px;color:var(--ink);margin-bottom:10px}
+.doc-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:20px}
+.doc-meta{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--text-muted)}
+.doc-meta strong{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink-line);border:1px solid var(--ink-line)}
+.summary-card{background:var(--surface);padding:24px 22px}
+.summary-card .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:12px}
+.summary-card .value{font-size:32px;font-weight:800;color:var(--ink);font-family:var(--font-num)}
+.summary-card .value .unit{font-size:14px;font-weight:500;color:var(--text-muted);font-family:var(--font-sans);margin-left:4px}
+.summary-card.highlight .value{color:var(--accent)}
+.summary-card .note{font-size:12px;color:var(--text-muted);margin-top:8px}
+.direction{background:var(--ink);border-left:5px solid var(--accent);padding:32px 34px;color:#fff}
+.direction .label{font-size:11px;letter-spacing:3px;color:var(--accent-soft);font-weight:700;margin-bottom:14px}
+.direction h3{font-size:22px;font-weight:700;margin-bottom:12px;letter-spacing:-0.3px}
+.direction p{font-size:15px;color:rgba(255,255,255,0.78);line-height:1.7}
+.direction strong{color:var(--accent-soft)}
+.module{display:grid;grid-template-columns:60px 1fr 160px;gap:20px;background:var(--surface);border:1px solid var(--ink-line);padding:26px 24px;margin-bottom:14px;border-radius:var(--radius)}
+.mod-num{font-family:var(--font-num);font-style:italic;font-size:28px;color:var(--accent)}
+.mod-tier-tag{display:inline-block;font-size:10px;letter-spacing:2px;font-weight:700;padding:3px 10px;border-radius:var(--radius);margin-bottom:10px}
+.mod-tier-tag.safe{background:var(--safe-bg);color:var(--safe)}
+.mod-tier-tag.standard{background:var(--standard-bg);color:var(--standard)}
+.mod-body h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.mod-desc{font-size:13.5px;color:var(--text-muted);margin-bottom:12px}
+.mod-list{list-style:none}
+.mod-list li{font-size:13px;color:var(--ink-soft);padding:3px 0 3px 16px;position:relative}
+.mod-list li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.mod-price{text-align:right}
+.price-num{font-size:24px;font-weight:800;color:var(--ink);font-family:var(--font-num)}
+.price-num .won{font-size:13px;font-weight:500;color:var(--text-muted);font-family:var(--font-sans);margin-left:3px}
+.price-period{font-size:12px;color:var(--text-muted);margin-top:4px}
+.total-bar{display:flex;justify-content:space-between;align-items:center;background:var(--ink);padding:24px 30px;border-radius:var(--radius)}
+.total-label{font-size:14px;letter-spacing:1px;color:rgba(255,255,255,0.7);font-weight:600}
+.total-bar .price-num{color:var(--accent-soft);font-size:30px}
+.total-bar .price-num .won{color:rgba(255,255,255,0.6)}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.compare-card{background:var(--surface);border:1px solid var(--ink-line);border-radius:var(--radius)}
+.compare-card.recommended{border:2px solid var(--accent)}
+.cc-header{background:var(--surface-tint);padding:16px 20px;font-size:16px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink-line)}
+.rec-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;padding:2px 8px;font-weight:700;letter-spacing:1px;margin-left:8px}
+.cc-body{padding:24px 20px}
+.cc-price{font-size:30px;font-weight:800;color:var(--ink);margin-bottom:16px;font-family:var(--font-num)}
+.cc-price .unit{font-size:14px;color:var(--text-muted);font-weight:500;font-family:var(--font-sans)}
+.cc-list{list-style:none}
+.cc-list li{font-size:13.5px;color:var(--text-muted);padding:4px 0 4px 16px;position:relative}
+.cc-list li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.doc-footer{border-top:2px solid var(--ink);margin-top:48px;padding-top:24px;text-align:center;font-size:12px;color:var(--text-muted);line-height:1.8}
+.stamp{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:10px}
+.sec-label{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.doc-tag,.sec-label,.summary-card .label{font-family:'IBM Plex Mono',monospace}.mod-tier-tag{border-radius:999px;padding:3px 12px}.module{position:relative;overflow:hidden;border-radius:8px}.module::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}.module{padding-left:30px}.direction{border-radius:8px;position:relative;overflow:hidden}.direction::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(95,208,196,0.35),transparent 70%)}.compare-card,.summary-row,.total-bar,.cc-header{border-radius:8px}.mod-list li::before{content:'\203A';color:var(--accent)}.cc-list li::before{content:'\203A';color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="doc-header">
+    <div class="doc-tag">견적서 · CONFIDENTIAL</div>
+    <h1 class="doc-title">브랜드 웹사이트 구축 견적서</h1>
+    <p class="doc-subtitle">ACME Corporation · 전환 중심 리뉴얼 프로젝트</p>
+    <div class="doc-meta">
+      <span><strong>발행일</strong>2026년 6월 21일</span>
+      <span><strong>버전</strong>v1.0</span>
+      <span><strong>유효기간</strong>발행일로부터 30일</span>
+    </div>
+  </header>
+
+  <section class="summary-row">
+    <div class="summary-card"><div class="label">총 모듈</div><div class="value">5<span class="unit">개</span></div><div class="note">디자인·개발·CMS 포함</div></div>
+    <div class="summary-card"><div class="label">예상 기간</div><div class="value">6<span class="unit">주</span></div><div class="note">착수일 기준</div></div>
+    <div class="summary-card highlight"><div class="label">총 투자</div><div class="value">480<span class="unit">만원</span></div><div class="note">부가세 별도</div></div>
+  </section>
+
+  <section class="direction">
+    <div class="label">DIRECTION</div>
+    <h3>방문자를 문의로 전환시키는 설계</h3>
+    <p>단순 정보 전달을 넘어 <strong>전환 동선 중심</strong>으로 재설계합니다. 히어로–신뢰요소–CTA의 3단 구조로 문의 전환율을 기존 대비 <strong>2배</strong> 목표로 잡습니다.</p>
+  </section>
+
+  <section>
+    <div class="sec-label">— 01. SCOPE</div>
+    <div class="module">
+      <div class="mod-num">01</div>
+      <div class="mod-body"><span class="mod-tier-tag safe">SAFE</span><h3>디자인 시스템 구축</h3><p class="mod-desc">브랜드 토큰·타이포·컴포넌트 라이브러리 정의</p><ul class="mod-list"><li>컬러·폰트 토큰 설계</li><li>반응형 컴포넌트 12종</li><li>Figma 핸드오프</li></ul></div>
+      <div class="mod-price"><div class="price-num">180<span class="won">만원</span></div><div class="price-period">약 2주</div></div>
+    </div>
+    <div class="module">
+      <div class="mod-num">02</div>
+      <div class="mod-body"><span class="mod-tier-tag standard">STANDARD</span><h3>개발 + CMS 연동</h3><p class="mod-desc">Next.js 구현 + 헤드리스 CMS로 콘텐츠 직접 관리</p><ul class="mod-list"><li>반응형 퍼블리싱·개발</li><li>CMS 스키마 + 관리자</li><li>SEO·성능 최적화</li></ul></div>
+      <div class="mod-price"><div class="price-num">220<span class="won">만원</span></div><div class="price-period">약 3주</div></div>
+    </div>
+  </section>
+
+  <section class="total-bar">
+    <div class="total-label">합계 (5개 모듈)</div>
+    <div class="price-num">480<span class="won">만원</span></div>
+  </section>
+
+  <section>
+    <div class="sec-label">— 02. OPTIONS</div>
+    <div class="compare-grid">
+      <div class="compare-card"><div class="cc-header">베이직</div><div class="cc-body"><div class="cc-price">320<span class="unit">만원</span></div><ul class="cc-list"><li>핵심 5페이지</li><li>기본 반응형</li><li>문의 폼</li></ul></div></div>
+      <div class="compare-card recommended"><div class="cc-header">프리미엄 <span class="rec-badge">추천</span></div><div class="cc-body"><div class="cc-price">480<span class="unit">만원</span></div><ul class="cc-list"><li>전체 모듈 + CMS</li><li>전환 동선 설계</li><li>3개월 유지보수</li></ul></div></div>
+    </div>
+  </section>
+
+  <div class="doc-footer">
+    <div class="stamp">END OF REPORT</div>
+    브랜드 웹사이트 구축 견적서 · 2026년 6월 21일<br>
+    본 견적은 발행일로부터 30일간 유효합니다.
+  </div>
+</div>
+</body>
+</html>
