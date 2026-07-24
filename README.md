@@ -1,5 +1,7 @@
 # consulting-report
 
+> Part of [**claude-skills**](https://github.com/wjb127/claude-skills) — install everything with `/plugin marketplace add wjb127/claude-skills`
+
 컨설팅펌 스타일의 HTML 보고서를 생성하는 Claude Code 스킬.
 
 사용자 입력을 기반으로 4개 테마(A: Swiss/Signal, B: Slate/Teal, C: Warm Serif, G: 아이보리/남색/골드) 중 선택해

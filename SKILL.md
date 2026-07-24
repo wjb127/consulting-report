@@ -1,3 +1,13 @@
+---
+name: consulting-report
+description: |
+  Generate consulting-firm style HTML reports — quotes, proposals, analyses, progress reports.
+  4 themes (Swiss/Signal, Slate/Teal, Warm Serif, Ivory/Navy/Gold) with 60/30/10 color discipline.
+  Self-contained single HTML file, no build step.
+  컨설팅펌 스타일 HTML 보고서 생성 (견적서·제안서·분석보고서).
+argument-hint: "[A|B|C|G] <report topic and contents>"
+---
+
 # consulting-report — 컨설팅 보고서 생성기
 
 사용자 입력을 기반으로 컨설팅펌 스타일의 HTML 보고서를 생성한다.
